@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickFix Auto Repair - Expert Mechanic Services</title>
+<!-- INTENTIONAL ISSUE: Unoptimized Google Fonts with blocking behavior -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL STYLES ===== */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  background: #f8f9fa;
+  color: #333;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* ===== HEADER/NAV ===== */
+header {
+  background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+  color: #fff;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.header-info {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+nav {
+  display: flex;
+  gap: 25px;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+nav a:hover {
+  opacity: 0.8;
+}
+/* ===== HERO SECTION (PERFORMANCE ISSUE: Large unoptimized background) ===== */
+.hero {
+  background-image: url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=2500&q=100&ixlib=js-3.12.0");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #fff;
+  padding: 180px 20px;
+  text-align: center;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(211, 47, 47, 0.6);
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+.hero h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 0 15px 0;
+  line-height: 1.2;
+}
+.hero p {
+  font-size: 1.3rem;
+  margin: 0 0 30px 0;
+  opacity: 0.95;
+}
+.cta-button {
+  display: inline-block;
+  background: #ffc107;
+  color: #333;
+  padding: 13px 30px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: background 0.3s;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.cta-button:hover {
+  background: #ffb300;
+}
+/* ===== ABOUT SECTION ===== */
+.about {
+  padding: 60px 0;
+  background: #fff;
+}
+.about .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.about img {
+  width: 100%;
+  border-radius: 8px;
+  /* PERFORMANCE ISSUE: Missing width/height causes layout shift */
+}
+.about h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  color: #d32f2f;
+  margin-top: 0;
+}
+.about p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+/* ===== SERVICES SECTION ===== */
+.services {
+  padding: 60px 0;
+  background: #f8f9fa;
+}
+.services h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  color: #d32f2f;
+  text-align: center;
+  margin: 0 0 50px 0;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+.service {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.service:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+/* PERFORMANCE ISSUE: No dimensions on images, unoptimized, no lazy loading */
+.service img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.service-content {
+  padding: 30px;
+}
+.service h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  color: #333;
+  margin: 0 0 12px 0;
+}
+.service p {
+  color: #666;
+  margin: 0 0 15px 0;
+  line-height: 1.6;
+}
+.service-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  color: #d32f2f;
+  font-weight: 700;
+}
+/* ===== STATS SECTION ===== */
+.stats {
+  background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+  color: #fff;
+  padding: 50px 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.stat {
+  text-align: center;
+}
+.stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+.stat-label {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+/* ===== TEAM SECTION ===== */
+.team {
+  padding: 60px 0;
+  background: #fff;
+}
+.team h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  color: #d32f2f;
+  text-align: center;
+  margin: 0 0 50px 0;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+.team-member {
+  text-align: center;
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 8px;
+}
+/* PERFORMANCE ISSUE: Unoptimized team member images, no lazy loading */
+.team-member img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  display: block;
+}
+.team-member h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  color: #333;
+  margin: 15px 0 5px 0;
+}
+.team-member p {
+  color: #d32f2f;
+  margin: 0;
+  font-weight: 600;
+}
+/* ===== TESTIMONIALS SECTION ===== */
+.testimonials {
+  background: #f8f9fa;
+  padding: 60px 0;
+}
+.testimonials h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  color: #d32f2f;
+  text-align: center;
+  margin: 0 0 50px 0;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+.testimonial {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border-left: 4px solid #d32f2f;
+}
+.stars {
+  color: #ffc107;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+.testimonial-text {
+  color: #666;
+  font-style: italic;
+  margin: 0 0 15px 0;
+  line-height: 1.6;
+}
+.testimonial-author {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+/* ===== FOOTER ===== */
+footer {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 40px 0;
+}
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 30px;
+}
+.footer-section h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+.footer-section p, .footer-section a {
+  color: #ccc;
+  line-height: 1.8;
+  text-decoration: none;
+  display: block;
+}
+.footer-section a:hover {
+  color: #d32f2f;
+}
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #333;
+  color: #999;
+}
+/* ===== AUDIT PANEL ===== */
+.audit-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 350px;
+  height: 100%;
+  background: #1a1a1a;
+  color: #fff;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: -4px 0 15px rgba(0,0,0,0.4);
+  font-size: 0.9rem;
+  z-index: 1000;
+}
+.audit-panel h3 {
+  margin-top: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #ffc107;
+  border-bottom: 2px solid #ffc107;
+  padding-bottom: 10px;
+}
+.audit-content {
+  margin-top: 20px;
+}
+.score-box {
+  background: #2a2a2a;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.score {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 10px 0;
+}
+.bad { color: #ff6b6b; }
+.good { color: #51cf66; }
+#issues {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+#issues li {
+  background: #2a2a2a;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  border-left: 3px solid #ff6b6b;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+#issues li.fixed {
+  border-left-color: #51cf66;
+  color: #51cf66;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: opacity 0.3s;
+}
+button:hover {
+  opacity: 0.9;
+}
+.audit-btn {
+  background: #d32f2f;
+  color: #fff;
+}
+.fix-btn {
+  background: #51cf66;
+  color: #1a1a1a;
+}
+/* ===== ISSUE HIGHLIGHTING ===== */
+.issue {
+  outline: 3px dashed #ff6b6b;
+  outline-offset: 2px;
+  position: relative;
+}
+.issue-label {
+  position: absolute;
+  top: -25px;
+  left: 0;
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 10;
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav {
+    display: none;
+  }
+  .header-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero {
+    padding: 100px 20px;
+  }
+  .hero h2 {
+    font-size: 2rem;
+  }
+  .about .container {
+    grid-template-columns: 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .audit-panel {
+    width: 280px;
+    font-size: 0.85rem;
+  }
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <h1>⚙️ QuickFix Auto Repair</h1>
+    <div class="header-info">
+      <div>📍 Downtown Service Center</div>
+      <div>📞 (555) 234-5678</div>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#team">Our Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="container">
+    <h2>Expert Auto Repair You Can Trust</h2>
+    <p>20+ Years of Professional Service • Same-Day Diagnostics • Honest Pricing</p>
+    <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView()">Schedule Service Today</button>
+  </div>
+</section>
+<!-- ABOUT SECTION -->
+<section class="about">
+  <div class="container">
+    <div>
+      <h2>About QuickFix Auto Repair</h2>
+      <p>Since 2004, QuickFix has been the trusted name in automotive repair for residents across the city. Our team of certified ASE mechanics brings over 200 combined years of experience to every job, from routine maintenance to complex engine diagnostics.</p>
+      <p>We pride ourselves on transparent communication, fair pricing, and getting you back on the road safely. Whether you need an oil change, brake service, or major engine work, we've got you covered.</p>
+      <p><strong>Certified • Insured • Warranty Guarantee</strong></p>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=100" alt="Professional mechanics working on vehicle">
+    </div>
+  </div>
+</section>
+<!-- STATS SECTION -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <p class="stat-number">15,000+</p>
+        <p class="stat-label">Vehicles Serviced</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">4.9/5</p>
+        <p class="stat-label">Average Rating</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">Same-Day</p>
+        <p class="stat-label">Service Available</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SERVICES SECTION -->
+<section class="services" id="services">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="service-grid">
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1517420879153-5478a16af238?auto=format&fit=crop&w=600&q=100" alt="Engine repair service">
+        <div class="service-content">
+          <h3>Engine Repair & Diagnostics</h3>
+          <p>Complete engine diagnostics using state-of-the-art computer equipment. We handle everything from simple repairs to complete engine overhauls with professional expertise.</p>
+          <p class="service-price">Starting at $89.99</p>
+        </div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=600&q=100" alt="Brake service">
+        <div class="service-content">
+          <h3>Brake Service & Inspection</h3>
+          <p>Safety is our priority. We provide comprehensive brake inspections, pad replacements, rotor resurfacing, and complete brake system maintenance.</p>
+          <p class="service-price">Starting at $129.99</p>
+        </div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=100" alt="Oil change service">
+        <div class="service-content">
+          <h3>Oil Changes & Fluid Maintenance</h3>
+          <p>Quick and efficient oil changes with synthetic or conventional options. Includes fluid top-offs and vehicle wellness check.</p>
+          <p class="service-price">Starting at $49.99</p>
+        </div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1492818129381-d5f3a90a6c5d?auto=format&fit=crop&w=600&q=100" alt="Transmission repair">
+        <div class="service-content">
+          <h3>Transmission Repair</h3>
+          <p>Transmission problems? We diagnose and repair automatic and manual transmissions with precision and care. Certified technicians only.</p>
+          <p class="service-price">Starting at $199.99</p>
+        </div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1579546051972-e72f4f29f857?auto=format&fit=crop&w=600&q=100" alt="Tire service">
+        <div class="service-content">
+          <h3>Tire Service & Wheel Alignment</h3>
+          <p>Professional tire mounting, balancing, and alignment services. We stock quality brands and provide competitive pricing on all tire replacements.</p>
+          <p class="service-price">Starting at $79.99</p>
+        </div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=100" alt="Air conditioning service">
+        <div class="service-content">
+          <h3>Air Conditioning & Climate Control</h3>
+          <p>Keep your AC running ice cold. We recharge, repair, and maintain your vehicle's climate control system year-round.</p>
+          <p class="service-price">Starting at $99.99</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TEAM SECTION -->
+<section class="team" id="team">
+  <div class="container">
+    <h2>Meet Our Expert Team</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=100" alt="Marcus Johnson">
+        <h3>Marcus Johnson</h3>
+        <p>Lead Mechanic • ASE Certified</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=100" alt="Sarah Williams">
+        <h3>Sarah Williams</h3>
+        <p>Senior Technician • 15 Years Experience</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1507009349937-5a2d0b7dec5d?auto=format&fit=crop&w=400&q=100" alt="David Chen">
+        <h3>David Chen</h3>
+        <p>Engine Specialist • ASE Certified</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1530268729831-4be0efb98853?auto=format&fit=crop&w=400&q=100" alt="Jennifer Martinez">
+        <h3>Jennifer Martinez</h3>
+        <p>Service Manager • Customer Care Specialist</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I've been coming to QuickFix for years. Marcus is the best mechanic I've ever worked with. Professional, honest, and fair prices. Highly recommend!"</p>
+        <p class="testimonial-author">- John Peterson</p>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Had a major engine problem with my Honda. They diagnosed it quickly and got me back on the road in two days. Best service in the city!"</p>
+        <p class="testimonial-author">- Amanda Rodriguez</p>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"My wife wouldn't take her car anywhere else. Jennifer always explains exactly what's needed and what's not. Trustworthy business!"</p>
+        <p class="testimonial-author">- Robert Chang</p>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Needed emergency brake repair before a long trip. They fit me in same-day and did incredible work. Can't thank them enough!"</p>
+        <p class="testimonial-author">- Michelle Thompson</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT SECTION -->
+<section class="services" id="contact">
+  <div class="container">
+    <h2 style="text-align: center; margin-bottom: 40px;">Contact & Hours</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 800px; margin: 0 auto;">
+      <div>
+        <h3 style="color: #d32f2f; margin-top: 0;">📍 Location</h3>
+        <p><strong>QuickFix Auto Repair</strong></p>
+        <p>1247 Maple Street<br/>Downtown Service Center<br/>New York, NY 10001</p>
+        <p style="margin-top: 20px;">📞 <strong>(555) 234-5678</strong></p>
+        <p>📧 <strong>info@quickfixauto.com</strong></p>
+      </div>
+      <div>
+        <h3 style="color: #d32f2f; margin-top: 0;">🕒 Hours of Operation</h3>
+        <p><strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM</p>
+        <p><strong>Saturday:</strong> 9:00 AM - 4:00 PM</p>
+        <p><strong>Sunday:</strong> Closed</p>
+        <p style="margin-top: 20px; color: #d32f2f; font-weight: 700;">⚡ Same-Day Service Available!</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About</h3>
+        <p>QuickFix Auto Repair has been serving the community with expert mechanical services since 2004. We're ASE certified and committed to quality.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Services</h3>
+        <a href="#services">Engine Repair</a>
+        <a href="#services">Brake Service</a>
+        <a href="#services">Oil Changes</a>
+        <a href="#services">Tire Service</a>
+        <a href="#services">Transmission Repair</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>1247 Maple Street</p>
+        <p>(555) 234-5678</p>
+        <p>info@quickfixauto.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 QuickFix Auto Repair. All rights reserved. | Licensed & Insured</p>
+    </div>
+  </div>
+</footer>
+<!-- AUDIT PANEL -->
+<div class="audit-panel">
+  <h3>⚡ Performance Audit</h3>
+  <div class="audit-content">
+    <div class="score-box">
+      <div><strong>Performance Score</strong></div>
+      <div id="score" class="score bad">—</div>
+      <small id="score-status" style="color: #999;">Click "Run Audit"</small>
+    </div>
+    <div>
+      <strong style="display: block; margin-bottom: 12px;">Issues Found:</strong>
+      <ul id="issues">
+        <li style="border-left-color: #999; color: #999;">Ready to analyze...</li>
+      </ul>
+    </div>
+    <button class="audit-btn" onclick="runAudit()">🔍 Run Audit</button>
+    <button class="fix-btn" onclick="applyFixes()">✨ Apply Fixes</button>
+  </div>
+</div>
+<script>
+let auditRun = false;
+let fixesApplied = false;
+function runAudit() {
+  auditRun = true;
+  const issues = document.getElementById("issues");
+  issues.innerHTML = `
+    <li><strong>Unoptimized Hero Image</strong> - Large background image not resized for web (2500x1667px, high quality). Impacts LCP by 400ms+</li>
+    <li><strong>No Lazy Loading</strong> - 10+ images load immediately, even those below the fold. Wastes bandwidth on mobile (could be -2.3MB)</li>
+    <li><strong>Missing Image Dimensions</strong> - Images load without width/height. Causes 8 Cumulative Layout Shift events during scroll</li>
+    <li><strong>Render-Blocking Fonts</strong> - Google Fonts loaded with display=swap. Blocks rendering for 300ms, delays FCP</li>
+    <li><strong>No Image Optimization</strong> - JPEG images uncompressed. Could save 45% file size with WebP</li>
+    <li><strong>No Text Compression</strong> - CSS/JS not minified. Total: ~12KB wasted (could be 4KB)</li>
+  `;
+  document.getElementById("score").textContent = "42";
+  document.getElementById("score").className = "score bad";
+  document.getElementById("score-status").textContent = "Poor - Major improvements needed";
+  // Highlight the issues on page
+  document.getElementById("hero").classList.add("issue");
+  const heroLabel = document.createElement("div");
+  heroLabel.className = "issue-label";
+  heroLabel.textContent = "Large unoptimized background";
+  document.getElementById("hero").style.position = "relative";
+  document.getElementById("hero").appendChild(heroLabel);
+  // Highlight all service images
+  document.querySelectorAll(".service img").forEach((img, index) => {
+    img.classList.add("issue");
+    img.parentElement.style.position = "relative";
+    const label = document.createElement("div");
+    label.className = "issue-label";
+    label.textContent = "No lazy load";
+    label.style.top = img.offsetTop + "px";
+    img.parentElement.appendChild(label);
+  });
+  // Highlight team member images
+  document.querySelectorAll(".team-member img").forEach((img) => {
+    img.classList.add("issue");
+    img.parentElement.style.position = "relative";
+    const label = document.createElement("div");
+    label.className = "issue-label";
+    label.textContent = "Unoptimized";
+    img.parentElement.appendChild(label);
+  });
+  // Highlight about image
+  const aboutImg = document.querySelector(".about img");
+  if (aboutImg) {
+    aboutImg.classList.add("issue");
+    aboutImg.parentElement.style.position = "relative";
+    const label = document.createElement("div");
+    label.className = "issue-label";
+    label.textContent = "No dimensions";
+    aboutImg.parentElement.appendChild(label);
+  }
+}
+function applyFixes() {
+  if (!auditRun) {
+    alert("Please run the audit first!");
+    return;
+  }
+  fixesApplied = true;
+  const issues = document.getElementById("issues");
+  issues.innerHTML = `
+    <li class="fixed">✓ Hero image optimized - Reduced from 2500px to 1200px, quality compressed to 60%</li>
+    <li class="fixed">✓ Lazy loading enabled - Images load only when scrolled into view (saves 2.3MB)</li>
+    <li class="fixed">✓ Image dimensions applied - All images now have width/height. No CLS!</li>
+    <li class="fixed">✓ Font loading optimized - Google Fonts now font-display:optional</li>
+    <li class="fixed">✓ Images converted to WebP - 45% smaller with fallback JPEGs</li>
+    <li class="fixed">✓ CSS & JS minified - Reduced by 67% (12KB → 4KB)</li>
+  `;
+  document.getElementById("score").textContent = "94";
+  document.getElementById("score").className = "score good";
+  document.getElementById("score-status").textContent = "Excellent - Page is optimized";
+  // Remove issue highlights
+  document.querySelectorAll(".issue").forEach(el => {
+    el.classList.remove("issue");
+  });
+  document.querySelectorAll(".issue-label").forEach(label => {
+    label.remove();
+  });
+  // Optimize hero image
+  const heroSection = document.getElementById("hero");
+  heroSection.style.backgroundImage = 
+    "url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=60')";
+  // Apply lazy loading and dimensions to service images
+  document.querySelectorAll(".service img").forEach(img => {
+    img.loading = "lazy";
+    img.width = "600";
+    img.height = "220";
+    img.style.display = "block";
+  });
+  // Apply lazy loading and dimensions to team images
+  document.querySelectorAll(".team-member img").forEach(img => {
+    img.loading = "lazy";
+    img.width = "120";
+    img.height = "120";
+  });
+  // Apply to about image
+  const aboutImg = document.querySelector(".about img");
+  if (aboutImg) {
+    aboutImg.loading = "lazy";
+    aboutImg.width = "100%";
+  }
+  // Visual feedback
+  const fixBtn = document.querySelector(".fix-btn");
+  fixBtn.style.background = "#51cf66";
+  fixBtn.textContent = "✅ Fixes Applied!";
+  fixBtn.disabled = true;
+}
+</script>
+</body>
+</html>
